@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout Gaming History Project</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4CAF50;
+        }
+        nav a {
+            color: #4CAF50;
+            text-align: center;
+            font-weight: bold;
+            text-decoration: none;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <a onclick="loadArticle('index.md')">Home</a>
+            <a onclick="loadArticle('fortnite.md')">Fortnite</a>
+            <a onclick="loadArticle('stardew_valley.md')">Stardew Valley</a>
+            <a onclick="loadArticle('minecraft.md')">Minecraft</a>
+        </nav>
+
+        <div id="content">Loading project...</div>
+    </div>
+
+    <script>
+        // This JavaScript function fetches the Markdown file and displays it
+        async function loadArticle(fileName) {
+            try {
+                const response = await fetch(fileName);
+                if (!response.ok) {
+                    throw new Error('Could not load file');
+                }
+                const markdownText = await response.text();
+                
+                // Marked.js converts the Markdown into HTML here
+                document.getElementById('content').innerHTML = marked.parse(markdownText);
+            } catch (error) {
+                document.getElementById('content').innerHTML = `<p style="color:red;">Error loading ${fileName}. Make sure you are running a local server or viewing it on GitHub Pages!</p>`;
+            }
+        }
+
+        // Automatically load the homepage when the website first opens
+        loadArticle('index.md');
+    </script>
+
+</body>
+</html>
